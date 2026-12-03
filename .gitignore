@@ -26,3 +26,6 @@ yarn-error.log*
 
 # Environment files (local configs)
 /.env.*
+
+#Admin Keys
+barcast-backend-bb596-firebase-adminsdk-fbsvc-d15f9b1877.json

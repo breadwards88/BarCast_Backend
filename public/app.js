@@ -1,3 +1,7 @@
+import { initializeApp } from 'firebase-admin/app';
+
+initializeApp(); 
+
 function googleLogin() {
     const provider = new firebase.auth.GoogleAuthProvider();
 

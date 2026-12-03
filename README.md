@@ -3,8 +3,9 @@
 ## Firestore roles and access
 
 Firestore authorization is enforced in `firestore.rules`. Roles are stored as
-Firebase Authentication custom claims (`role`), not in client-editable profile
-documents. A user without a role claim is treated as a basic `user`.
+Firebase Authentication custom claims (`roles`), not in client-editable profile
+documents. Existing single-role (`role`) claims remain supported. Every signed-in
+account has the basic `user` role; elevated roles are stored in the `roles` list.
 
 | Role | Permissions |
 | --- | --- |
@@ -20,10 +21,12 @@ Plans and vibe reports must include an `ownerUid` field matching the owner's
 Firebase Authentication UID. Events must include a `barId` matching the
 corresponding bar document ID. All authenticated users can read bars and events.
 
-Admins assign roles by calling the `setUserRole` callable function with
-`{uid, role}`. A user's role must be `manager` or `subManager` before a bar
-assignment can grant access. Admins populate `managerUids`; managers can
-populate `subManagerUids` on bars assigned to them.
+Admins can view other accounts through the `listAccounts` callable function and
+grant or revoke roles through `setUserRole` with `{uid, role, action}` where
+`action` is `grant` or `revoke`. The legacy `{uid, role}` form still replaces
+the account's elevated role. A user's role must be `manager` or `subManager`
+before a bar assignment can grant access. Admins populate `managerUids`;
+managers can populate `subManagerUids` on bars assigned to them.
 
 ## Initial admin setup
 

@@ -4,9 +4,8 @@
 .firebaserc
 
 # Firebase Hosting
-/firebase.json
 *.cache
-hosting/.cache
+/hosting/
 
 # Firebase Functions
 /functions/node_modules/
